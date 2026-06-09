@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Equity Idea Triage - June 7, 2026</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --card: #fffdf8;
+      --ink: #1d1a17;
+      --muted: #6b6257;
+      --line: #d9cdbd;
+      --accent: #0b5d4b;
+      --accent-soft: #dcefe8;
+      --warn: #8a4b08;
+      --good: #155e3a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(11, 93, 75, 0.12), transparent 28%),
+        linear-gradient(180deg, #fbf7f0 0%, var(--bg) 100%);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(11, 93, 75, 0.08), rgba(255, 255, 255, 0.82));
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(29, 26, 23, 0.08);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      max-width: 12ch;
+    }
+
+    h2 {
+      margin-top: 28px;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .lede {
+      max-width: 65ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .tile, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .tile .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .tile strong {
+      font-size: 1.35rem;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: block;
+      box-shadow: 0 10px 28px rgba(29, 26, 23, 0.05);
+    }
+
+    thead, tbody, tr {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #efe4d4;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .rank {
+      font-size: 1.35rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #faf4ea;
+      font-size: 0.82rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .footnote {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 720px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        border-bottom: 1px solid var(--line);
+      }
+
+      td {
+        border-bottom: 0;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <p class="chip">Idea generation report</p>
+      <h1>Top 5 Public Equity Names I Would Research Into Positions</h1>
+      <p class="lede">
+        Date: June 7, 2026. Market prices are the latest public closes I could verify from June 5, 2026 because U.S. markets were closed on June 7. This is a research-priority list, not personalized investment advice.
+      </p>
+      <div class="tiles">
+        <div class="tile">
+          <span class="label">Advance Now</span>
+          <strong>5 names</strong>
+          <p>All profitable, large-scale, and cash-generative.</p>
+        </div>
+        <div class="tile">
+          <span class="label">Style Bias</span>
+          <strong>Quality at a fair price</strong>
+          <p>I filtered out cheap businesses with weak quality and great businesses with stretched valuations.</p>
+        </div>
+        <div class="tile">
+          <span class="label">Best Mix</span>
+          <strong>ADBE / GOOGL</strong>
+          <p>Best quality-plus-valuation combination in this pass.</p>
+        </div>
+        <div class="tile">
+          <span class="label">Highest Risk/Reward</span>
+          <strong>UNH / CVS</strong>
+          <p>Both depend on the market being too pessimistic about healthcare cost and policy noise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Ranked List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Why It Makes The Cut</th>
+            <th>Valuation Snapshot</th>
+            <th>Main Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Rank"><span class="rank">1</span></td>
+            <td data-label="Name">
+              <strong>Adobe</strong><br />
+              ADBE
+              <div class="chips">
+                <span class="chip">High margin software</span>
+                <span class="chip">AI monetization</span>
+              </div>
+            </td>
+            <td data-label="Why It Makes The Cut">Record Q1 FY2026 revenue reached $6.40 billion, up 12% year over year, with GAAP EPS of $4.60, non-GAAP EPS of $6.06, and record operating cash flow of $2.96 billion. The market is still discounting AI disruption risk even while Adobe's AI-first ARR more than tripled year over year and subscription revenue grew 13%.</td>
+            <td data-label="Valuation Snapshot">Share price about $251.44 and P/E about 14.65 as of June 5, 2026. For a dominant recurring-revenue franchise, that is unusually inexpensive.</td>
+            <td data-label="Main Risk">Generative AI competition compresses pricing power faster than enterprise monetization ramps.</td>
+          </tr>
+          <tr>
+            <td data-label="Rank"><span class="rank">2</span></td>
+            <td data-label="Name">
+              <strong>Alphabet</strong><br />
+              GOOGL
+              <div class="chips">
+                <span class="chip">Mega-cap cash machine</span>
+                <span class="chip">Cloud + AI</span>
+              </div>
+            </td>
+            <td data-label="Why It Makes The Cut">Alphabet's 2025 revenue hit $403 billion. Q4 operating cash flow reached $52.4 billion and full-year free cash flow hit $73.3 billion. Google Cloud grew 48% to $17.7 billion, which matters because the market still often values Alphabet like a mature ad platform instead of a scaled AI and cloud platform with huge internal funding capacity.</td>
+            <td data-label="Valuation Snapshot">Share price about $368.53 and P/E about 28.11 as of June 5, 2026. Not optically cheap, but compelling versus growth, balance sheet strength, and optionality.</td>
+            <td data-label="Main Risk">Heavy AI infrastructure spending could stay elevated longer than investors expect and keep multiple expansion capped.</td>
+          </tr>
+          <tr>
+            <td data-label="Rank"><span class="rank">3</span></td>
+            <td data-label="Name">
+              <strong>UnitedHealth Group</strong><br />
+              UNH
+              <div class="chips">
+                <span class="chip">Healthcare scale</span>
+                <span class="chip">Sentiment recovery</span>
+              </div>
+            </td>
+            <td data-label="Why It Makes The Cut">Q1 2026 revenue was $111.7 billion, adjusted EPS was $7.23, and the company raised full-year adjusted EPS outlook to greater than $18.25. This looks like a high-quality franchise still working through credibility damage from prior reimbursement and cost issues, but the earnings base remains massive.</td>
+            <td data-label="Valuation Snapshot">Share price about $399.47 and P/E about 18.66 as of June 5, 2026. That is not distressed, but it is reasonable for a category leader with improving outlook.</td>
+            <td data-label="Main Risk">Policy, utilization, or Medicare Advantage pricing pressure could keep the “multiple reset” story alive.</td>
+          </tr>
+          <tr>
+            <td data-label="Rank"><span class="rank">4</span></td>
+            <td data-label="Name">
+              <strong>CVS Health</strong><br />
+              CVS
+              <div class="chips">
+                <span class="chip">Turnaround value</span>
+                <span class="chip">Cash flow</span>
+              </div>
+            </td>
+            <td data-label="Why It Makes The Cut">CVS posted Q1 2026 revenue of $100.4 billion, adjusted EPS of $2.57, and raised full-year adjusted EPS guidance to $7.30 to $7.50 while lifting cash flow from operations guidance to at least $9.5 billion. The stock still trades like investors doubt the durability of the stabilization.</td>
+            <td data-label="Valuation Snapshot">Share price about $95.93 and P/E about 11.75 as of June 5, 2026. This is the cheapest name in the list on a conventional earnings basis.</td>
+            <td data-label="Main Risk">Execution risk is real: medical cost pressure or PBM/policy pressure can quickly erase the “cheap for a reason” discount.</td>
+          </tr>
+          <tr>
+            <td data-label="Rank"><span class="rank">5</span></td>
+            <td data-label="Name">
+              <strong>Applied Materials</strong><br />
+              AMAT
+              <div class="chips">
+                <span class="chip">AI picks-and-shovels</span>
+                <span class="chip">Semicap quality</span>
+              </div>
+            </td>
+            <td data-label="Why It Makes The Cut">Applied printed record Q2 FY2026 revenue of $7.91 billion, record GAAP EPS of $3.51, and said its semiconductor equipment business should grow more than 30% in calendar 2026. This is not the cheapest stock here, but it is one of the cleaner ways to own AI infrastructure with strong technology positioning in leading-edge logic, DRAM, and advanced packaging.</td>
+            <td data-label="Valuation Snapshot">Share price about $447.99 as of June 5, 2026. Valuation is more “fair for quality” than deeply cheap, which is why it ranks fifth instead of first.</td>
+            <td data-label="Main Risk">Semicap cycles can reverse hard if AI capacity spending or export-linked demand cools.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>What I Would Actually Do</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Best Core Position</h3>
+          <p><span class="good">Adobe</span> is my favorite pure valuation-quality mismatch in this pass.</p>
+          <ul>
+            <li>Recurring revenue model with strong margins and cash generation.</li>
+            <li>Market is over-penalizing AI fear before evidence of business erosion.</li>
+            <li>If I wanted one name for 2 to 3 years, this is the cleanest setup.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Best Mega-Cap Compounder</h3>
+          <p><span class="good">Alphabet</span> is the safer large-position candidate.</p>
+          <ul>
+            <li>Cloud and AI are now too large to dismiss as side bets.</li>
+            <li>The company can fund aggressive capex internally.</li>
+            <li>Variant view is that AI spend creates a wider moat, not lower returns.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Best Rebound Bet</h3>
+          <p><span class="warn">UnitedHealth</span> and <span class="warn">CVS</span> are higher-controversy ideas.</p>
+          <ul>
+            <li>Both have earnings power big enough to matter if sentiment keeps recovering.</li>
+            <li>Both also carry regulatory and cost trend risk that can break a thesis fast.</li>
+            <li>I would size these smaller than Adobe or Alphabet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Technical And AI Overlay</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Adobe</h3>
+          <p><strong>Chart:</strong> June 5 close was $251.44 versus a 52-week range of $224.13 to $421.48. Third-party technical screens updated May 31 to June 1 placed support roughly around $250 and resistance first around $267, then higher around $278 to $298. That makes Adobe the most attractive setup here if support holds; if it loses the mid-$240s, the market is saying the AI fear trade is not done.</p>
+          <p><strong>AI effect:</strong> This is the key debate. Adobe said AI-first ARR more than tripled year over year in Q1 FY2026, which argues AI is monetizing rather than cannibalizing the franchise. That is the main reason it stays number one.</p>
+        </div>
+        <div class="card">
+          <h3>Alphabet</h3>
+          <p><strong>Chart:</strong> June 5 close was roughly $372, below the 52-week high of $408.61. External technical references put support roughly around $347 to $360 and resistance around $399 to $400. That means the chart still looks constructive, but the better entry is on weakness rather than chasing strength.</p>
+          <p><strong>AI effect:</strong> AI is a tailwind, not just a cost center. Alphabet said revenue from products built on generative AI models grew nearly 400% year over year in Q4 2025, while Cloud and Search both showed real AI usage gains.</p>
+        </div>
+        <div class="card">
+          <h3>UnitedHealth And CVS</h3>
+          <p><strong>Chart:</strong> UNH closed at $399.47 with a 52-week high of $404.15, so it is already testing resistance near prior highs; that lowers the tactical reward after the rebound. CVS closed at $95.93 with a 52-week high of $98.43, so resistance is likely near $98 to $100 and support around the low-to-mid $90s. These are still investable, but they are more recovery trades than clean early technical setups.</p>
+          <p><strong>AI effect:</strong> For both names, AI is supportive but not the core thesis. UnitedHealth's investor materials said it remains on track to invest nearly $1.5 billion in AI-related initiatives in 2026. CVS highlighted Health100 using Google Cloud AI and newer member-service AI tools. Helpful, yes, but these stocks still trade mainly on cost trend, regulation, and execution.</p>
+        </div>
+        <div class="card">
+          <h3>Applied Materials</h3>
+          <p><strong>Chart:</strong> AMAT closed at $453.01 on June 5 after a sharp one-day drop, versus a 52-week range of $154.47 to $510.75. Third-party technical references showed resistance roughly around $464, which is very close to the current price zone. That means the company is fundamentally strong, but the entry is less forgiving than Adobe's.</p>
+          <p><strong>AI effect:</strong> AI is the thesis here. Applied explicitly tied results to accelerating AI-computing investment and said demand is broadening across leading-edge logic, HBM DRAM, and advanced packaging. Great business, but the stock already knows that.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Names I Left Out</h2>
+      <div class="card">
+        <p><strong>Nike</strong> looks more like a watchlist turnaround than a current undervaluation call because its verified June 5, 2026 P/E was still about 28.23 even after a rough stretch.</p>
+        <p><strong>PayPal</strong> remains interesting on valuation, but I did not elevate it into the top five because I did not get enough current primary-source operating detail in this pass to outrank the names above.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Method And Sources</h2>
+      <div class="card">
+        <p>I prioritized companies that are already high quality and profitable, then looked for either unusually low valuation, unusual skepticism, or both. Market closes and some live valuation ratios came from public market-data pages because official IR sites usually do not publish live P/E or current close tables. Business performance evidence came from official investor relations releases.</p>
+        <p class="footnote">
+          Official operating sources:
+          <a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/21306202/ay45th643t5y46.pdf">Adobe Q1 FY2026 earnings release</a>,
+          <a href="https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx">Alphabet Q4 2025 earnings call</a>,
+          <a href="https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-second-quarter-2026-results">Applied Materials Q2 FY2026 results</a>,
+          <a href="https://investors.cvshealth.com/news/news-details/2026/CVS-HEALTH-CORPORATION-REPORTS-STRONG-FIRST-QUARTER-2026-RESULTS-AND-RAISES-FULL-YEAR-2026-GUIDANCE/default.aspx">CVS Q1 2026 results</a>,
+          <a href="https://www.unitedhealthgroup.com/newsroom/2026/2026-04-21-uhg-reports-first-quarter-2026-results.html">UnitedHealth Q1 2026 results</a>.
+        </p>
+        <p class="footnote">
+          Market-data reference links:
+          <a href="https://stockanalysis.com/stocks/adbe/">ADBE overview</a>,
+          <a href="https://stockanalysis.com/stocks/googl/">GOOGL overview</a>,
+          <a href="https://stockanalysis.com/stocks/unh/">UNH overview</a>,
+          <a href="https://stockanalysis.com/stocks/cvs/">CVS overview</a>,
+          <a href="https://stockanalysis.com/stocks/amat/">AMAT overview</a>,
+          <a href="https://www.financecharts.com/stocks/GOOGL/summary/price">GOOGL price</a>,
+          <a href="https://public.com/stocks/googl/pe-ratio">GOOGL P/E</a>,
+          <a href="https://tradingeconomics.com/adbe%3Aus">ADBE price</a>,
+          <a href="https://public.com/stocks/adbe/pe-ratio">ADBE P/E</a>,
+          <a href="https://www.investing.com/equities/united-health-group-historical-data">UNH price</a>,
+          <a href="https://www.macrotrends.net/stocks/charts/UNH/unitedhealth-group/pe-ratio">UNH P/E</a>,
+          <a href="https://www.macrotrends.net/stocks/charts/CVS/cvs-health/stock-price-history">CVS price</a>,
+          <a href="https://www.macrotrends.net/stocks/charts/CVS/cvs-health/pe-ratio">CVS P/E</a>,
+          <a href="https://www.investing.com/equities/applied-matls-inc-historical-data">AMAT price</a>,
+          <a href="https://wayofinvestment.com/analysis/ADBE">ADBE technical reference</a>,
+          <a href="https://charts.foliotrail.com/GOOGL/daily/">GOOGL technical reference</a>,
+          <a href="https://www.marketscreener.com/quote/stock/ALPHABET-INC-24203385/graphics/">GOOGL technical reference 2</a>,
+          <a href="https://deepnnlabs.com/AMAT_analysis">AMAT technical reference</a>,
+          <a href="https://www.macrotrends.net/stocks/charts/NKE/nike/pe-ratio">NKE P/E</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVDA Investment Memo - June 7, 2026</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffdf8;
+      --ink: #17202a;
+      --muted: #59636e;
+      --line: #d8d1c4;
+      --accent: #0d5c63;
+      --accent-soft: #e1f0ee;
+      --warn: #7a3b2e;
+      --warn-soft: #f7e8e2;
+      --good: #245c3f;
+      --good-soft: #e2f1e7;
+      --shadow: 0 20px 60px rgba(27, 39, 51, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(13, 92, 99, 0.12), transparent 30%),
+        linear-gradient(180deg, #f3efe6 0%, #f9f6f0 100%);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .memo {
+      background: var(--paper);
+      border: 1px solid rgba(216, 209, 196, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      padding: 44px 44px 28px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(13, 92, 99, 0.07), rgba(255, 255, 255, 0)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+    }
+
+    .eyebrow {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .meta-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 14px;
+    }
+
+    .meta-card .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meta-card .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .body {
+      padding: 0 44px 44px;
+    }
+
+    .section {
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+    }
+
+    .section:first-child {
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 32px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .callout {
+      border-left: 5px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 18px 18px 18px 20px;
+      margin: 18px 0 8px;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .callout.good {
+      border-left-color: var(--good);
+      background: var(--good-soft);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      padding: 18px;
+      background: #fff;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .panel p:last-child,
+    .panel ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .score {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      margin: 0 0 14px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.94rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 12px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f3efe6;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footnote {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .source-list {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .source-list li {
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 9px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      border: 1px solid var(--line);
+      background: #faf7f1;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    sup {
+      font-size: 0.72em;
+    }
+
+    @media (max-width: 840px) {
+      .meta,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .header,
+      .body {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .table-wrap table {
+        min-width: 620px;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="memo">
+      <header class="header">
+        <div class="eyebrow">Public Equity Investing Memo</div>
+        <h1>NVIDIA (NASDAQ: NVDA)</h1>
+        <p class="subtitle">
+          Professional investment memo prepared on June 7, 2026. Default framing:
+          buy-side audience, full working analysis, and balanced focus across thesis,
+          valuation, and risk monitoring.
+        </p>
+        <div class="meta">
+          <div class="meta-card">
+            <div class="label">Decision Ask</div>
+            <div class="value">Constructive, but do not chase aggressively</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Latest Trade</div>
+            <div class="value">$204.37 as of June 5, 2026</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Source Posture</div>
+            <div class="value">Primary sources plus live market data</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Memo Status</div>
+            <div class="value">Decision-useful, not full model-backed</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="body">
+        <section class="section">
+          <h2>Recommendation / Decision Ask</h2>
+          <div class="callout good">
+            <strong>Bottom line</strong>
+            NVIDIA remains the highest-quality public equity expression of the AI
+            infrastructure cycle, but the stock already discounts a great deal of that
+            strength. The right stance here is constructive rather than euphoric:
+            maintain a positive bias, but avoid treating the current level as a
+            no-questions-asked new-money entry point.
+          </div>
+          <p>
+            The core reason to stay constructive is simple: NVIDIA is still converting
+            unprecedented AI demand into extraordinary revenue, margins, and cash
+            generation.<sup><a href="#src-1">1</a></sup> The reason not to become
+            complacent is equally simple: the stock’s valuation and market position
+            assume continued execution through product transitions, customer capex
+            cycles, and regulatory friction, including a second-quarter outlook that
+            excludes any Data Center compute revenue from China.<sup><a href="#src-1">1</a></sup>
+          </p>
+          <p>
+            My practical conclusion is that NVDA still belongs near the top of an
+            institutional growth watchlist or core ownership list, but the current
+            setup favors disciplined accumulation on weakness and evidence-based adds
+            after execution checkpoints, rather than oversized buying into momentum.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Executive Summary</h2>
+          <div class="grid-3">
+            <div class="panel">
+              <h3>What the business just did</h3>
+              <div class="score">$81.6B</div>
+              <p>
+                First-quarter fiscal 2027 revenue, up 85% year over year, with
+                Data Center at $75.2B and Data Center networking at $14.8B.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>What the market is paying</h3>
+              <div class="score">~$5.0T</div>
+              <p>
+                Approximate equity value at the June 5, 2026 close-equivalent trade
+                price, or roughly 15.1x annualized Q1 revenue on an enterprise-value
+                basis using current net cash.<sup><a href="#src-4">4</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>What matters next</h3>
+              <div class="score">$91.0B</div>
+              <p>
+                Q2 FY27 revenue guide, plus evidence that Blackwell execution,
+                hyperscaler demand, and the Rubin transition remain intact despite
+                China headwinds.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+          </div>
+          <p>
+            NVIDIA’s investment case remains centered on its role as the dominant
+            merchant supplier of accelerated computing for AI training and inference.
+            The moat is not just chips. It is the combined weight of GPUs, networking,
+            interconnect, systems, software tooling, developer lock-in, and a product
+            cadence that customers are already planning around.<sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup>
+          </p>
+          <p>
+            That said, the current stock price no longer offers the kind of clear
+            valuation asymmetry that existed earlier in the cycle. At nearly $5
+            trillion of market value, investors are already underwriting sustained AI
+            infrastructure intensity, manageable competition, a smooth Rubin ramp, and
+            the ability to offset the absence of meaningful China compute revenue in
+            near-term guidance.<sup><a href="#src-1">1</a></sup>
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Thesis and Evidence</h2>
+          <div class="grid-3">
+            <div class="panel">
+              <h3>1. NVIDIA remains the control point of the AI capex stack</h3>
+              <p>
+                Q1 FY27 revenue of $81.6B and Data Center revenue of $75.2B suggest
+                demand is still broad and deep enough to support very large-scale
+                deployments across hyperscalers and AI factory buildouts.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>2. Product depth is broadening the moat, not narrowing it</h3>
+              <p>
+                Management has moved beyond a single-GPU story. Networking, systems,
+                software, and the announced Rubin roadmap all support the argument
+                that customers are buying into an integrated platform, not a
+                commodity component.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>3. Financial strength is still exceptional</h3>
+              <p>
+                Q1 FY27 operating income reached $53.5B, and liquidity remains ample
+                with $50.3B of cash, cash equivalents, and marketable debt
+                securities.<sup><a href="#src-2">2</a></sup> That gives NVIDIA room
+                to invest, repurchase stock, and absorb volatility better than most
+                peers.
+              </p>
+            </div>
+          </div>
+          <p>
+            The most important evidence in favor of the bull case is not merely growth,
+            but the <em>quality</em> of growth. First-quarter GAAP gross margin held at
+            74.9%, operating income grew even faster than revenue, and management still
+            guided Q2 revenue to $91.0B plus or minus 2%.<sup><a href="#src-1">1</a></sup>
+            That is not the profile of a company already falling into obvious
+            overcapacity.
+          </p>
+          <p>
+            The annual report strengthens the strategic case. NVIDIA describes itself
+            as a data-center-scale AI infrastructure company, notes that Blackwell
+            represented the majority of Data Center revenue in fiscal 2026, and frames
+            annual product cadence as a core operating rhythm rather than a one-off
+            event.<sup><a href="#src-3">3</a></sup> In other words, management is trying
+            to turn AI hardware leadership into a recurring platform cycle.
+          </p>
+          <div class="callout">
+            <strong>What is priced in</strong>
+            The current valuation implies that hyperscaler AI capex remains durable,
+            sovereign and enterprise AI broadens the customer base, Blackwell and Rubin
+            ship at scale without a serious yield or qualification shock, and China
+            revenue limitations do not meaningfully derail the overall trajectory.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>What Must Be True</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th>Why it matters</th>
+                  <th>What to monitor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI infrastructure demand stays elevated into 2H FY27</td>
+                  <td>NVIDIA’s valuation cannot tolerate a sharp digestion phase.</td>
+                  <td>Quarterly revenue versus the $91.0B Q2 guide, customer concentration changes, and Data Center growth cadence.<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></td>
+                </tr>
+                <tr>
+                  <td>Blackwell execution stays clean and Rubin ramps on schedule</td>
+                  <td>The market is underwriting continued product leadership.</td>
+                  <td>Shipment commentary, margin stability, inventory provisions, and Rubin timing updates.<sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup></td>
+                </tr>
+                <tr>
+                  <td>China restrictions remain manageable rather than structurally worse</td>
+                  <td>Management is already excluding China compute revenue from Q2 guidance.</td>
+                  <td>Any update on licensing, product alternatives, and whether lost China sales are offset elsewhere.<sup><a href="#src-1">1</a></sup><sup><a href="#src-3">3</a></sup></td>
+                </tr>
+                <tr>
+                  <td>Customers keep funding AI factory buildouts</td>
+                  <td>NVIDIA itself highlights energy, data-center availability, and capital as gating factors.</td>
+                  <td>Customer capex commentary and signs of project delay at the system level.<sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Valuation / Scenario Work</h2>
+          <p>
+            This memo is not a full three-statement model. The scenario work below is
+            an <strong>illustrative EV-to-sales framing</strong> anchored to annualized
+            Q1 FY27 revenue of $326.5B, net cash of roughly $41.9B, and a latest trade
+            price of $204.37.<sup><a href="#src-2">2</a></sup><sup><a href="#src-4">4</a></sup>
+            I prefer this lens here because quarterly GAAP earnings include meaningful
+            volatility from investment-related other income, while the stock is still
+            being valued primarily as the scarce platform owner of the AI buildout.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Key assumptions</th>
+                  <th>Illustrative EV / annualized sales</th>
+                  <th>Illustrative equity value / share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bear</td>
+                  <td>Hyperscaler digestion, zero China upside, more visible product transition friction, and multiple compression.</td>
+                  <td>13.5x</td>
+                  <td>~$183</td>
+                </tr>
+                <tr>
+                  <td>Base</td>
+                  <td>Q2 guide is met, Data Center demand remains durable, margins stay firm, and Rubin timing remains credible.</td>
+                  <td>15.0x</td>
+                  <td>~$203</td>
+                </tr>
+                <tr>
+                  <td>Bull</td>
+                  <td>Upside to Q2/Q3, sustained hyperscaler intensity, stronger sovereign and enterprise breadth, and clean transition into the next platform wave.</td>
+                  <td>18.0x</td>
+                  <td>~$244</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">
+            For context, the current stock price implies roughly 41.7x trailing fiscal
+            2026 diluted EPS and about 27.3x annualized Q1 FY27 non-GAAP EPS. Those
+            figures are directionally useful but should not be treated as a substitute
+            for a full forward estimate model.<sup><a href="#src-3">3</a></sup><sup><a href="#src-4">4</a></sup>
+          </p>
+          <div class="callout warn">
+            <strong>Valuation conclusion</strong>
+            The stock does not look obviously cheap on current numbers. The reason to
+            own NVDA is not low multiple comfort. It is conviction that the company can
+            keep compounding faster than even a very demanding market already expects.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Risks, Disconfirmers, and Mitigants</h2>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Principal risks</h3>
+              <ul>
+                <li>Customer AI capex digestion after an extraordinary buildout cycle.</li>
+                <li>Export restrictions that further limit China-related opportunity.</li>
+                <li>Execution complexity in moving from Blackwell to Rubin-class systems.</li>
+                <li>Energy, capital, and data-center availability slowing deployments.</li>
+                <li>Valuation compression even if fundamentals remain strong.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Mitigants</h3>
+              <ul>
+                <li>Platform breadth across compute, networking, systems, and software.</li>
+                <li>Very large liquidity base and limited net balance-sheet stress.</li>
+                <li>Exceptional operating margins and high internal funding capacity.</li>
+                <li>Share repurchase flexibility, including a new $80B authorization.</li>
+                <li>A customer set broad enough to offset some single-geography weakness.</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            The most important disconfirming signal would be a quarter where NVIDIA
+            misses the growth narrative <em>and</em> gross margins break meaningfully
+            lower. Revenue softness alone can be argued away as timing. Margin erosion
+            during a product transition is harder to dismiss because it would suggest
+            the moat is less monetizable than the market assumes.
+          </p>
+          <p>
+            The balance sheet and cash generation give the company real resilience, but
+            they do not eliminate equity risk. NVIDIA reported $119B of manufacturing,
+            supply, and capacity commitments and $30B of multi-year cloud service
+            agreement commitments as of April 26, 2026.<sup><a href="#src-2">2</a></sup>
+            Those obligations make sense in a continuing boom, but they also increase
+            the sensitivity to any sharp demand reset.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Catalysts and Monitoring</h2>
+          <div class="tag">Q2 FY27 revenue versus $91.0B guide</div>
+          <div class="tag">Gross margin stability</div>
+          <div class="tag">Rubin timing and qualification</div>
+          <div class="tag">China policy updates</div>
+          <div class="tag">Customer concentration shifts</div>
+          <div class="tag">Inventory and purchase-obligation trends</div>
+          <p>
+            Short-term price action is already telling us the market is becoming more
+            selective. NVDA closed about 13.3% below its recent mid-May high by June 5,
+            2026, even though it remained up roughly 44.5% from the comparable weekly
+            level a year earlier.<sup><a href="#src-4">4</a></sup> That is consistent
+            with a stock that still commands long-term belief but is no longer getting
+            a free pass on valuation.
+          </p>
+          <p>
+            Monitoring should stay tightly focused on whether the AI buildout broadens
+            beyond the largest customers, whether platform transitions remain orderly,
+            and whether geopolitical constraints stay limited to a foregone upside
+            pocket rather than becoming a broader reset to the growth curve.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Implementation Considerations</h2>
+          <p>
+            This is not personal investment advice, but at a portfolio-construction
+            level the key issue is that NVDA behaves less like a classic defensive
+            compounder and more like a high-quality, high-expectation platform asset.
+            That means the downside can be driven by multiple compression even without
+            an outright earnings collapse.
+          </p>
+          <p>
+            The current posture therefore favors disciplined position-sizing,
+            willingness to add on evidence-backed weakness, and clear separation
+            between a high-conviction long-term business view and a shorter-term
+            entry-price debate.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Open Items / Data Requests</h2>
+          <ul>
+            <li>Updated sell-side estimate bridge for FY27 and FY28 revenue, EPS, and gross margin.</li>
+            <li>Customer-level capex read-through from hyperscaler results and sovereign AI announcements.</li>
+            <li>Channel or systems-level evidence on Blackwell supply, yields, and deployment cadence.</li>
+            <li>More precise framework for China revenue replacement under evolving export rules.</li>
+            <li>A full forward model to test whether the current price can still support an attractive IRR from here.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Source Ledger</h2>
+          <p class="footnote">
+            This memo uses primary company disclosures plus live market data. No
+            proprietary channel checks or consensus-estimate databases were used.
+          </p>
+          <ol class="source-list">
+            <li id="src-1">
+              NVIDIA investor relations earnings release, “NVIDIA Announces Financial
+              Results for First Quarter Fiscal 2027,” published May 20, 2026:
+              <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx">investor.nvidia.com</a>
+            </li>
+            <li id="src-2">
+              NVIDIA Form 10-Q for quarter ended April 26, 2026:
+              <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm">sec.gov</a>
+            </li>
+            <li id="src-3">
+              NVIDIA Form 10-K for fiscal year ended January 25, 2026:
+              <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm">sec.gov</a>
+            </li>
+            <li id="src-4">
+              Alpaca live market data snapshot and historical bars for NVDA, accessed
+              June 7, 2026, with latest trade timestamped June 5, 2026.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

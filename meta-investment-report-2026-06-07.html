@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>META Investment Report - June 7, 2026</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffdf8;
+      --ink: #17202a;
+      --muted: #5f6975;
+      --line: #d8d0c2;
+      --accent: #0d4f75;
+      --accent-soft: #dfeef7;
+      --warn: #7b3f31;
+      --warn-soft: #f8e8e3;
+      --good: #255d42;
+      --good-soft: #e3f1e8;
+      --shadow: 0 22px 60px rgba(21, 31, 41, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.56;
+      background:
+        radial-gradient(circle at top left, rgba(13, 79, 117, 0.12), transparent 30%),
+        linear-gradient(180deg, #f2eee6 0%, #faf7f1 100%);
+    }
+    a { color: var(--accent); }
+    .page { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+    .report { background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .header {
+      padding: 44px 44px 28px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(13,79,117,0.08), rgba(255,255,255,0)),
+        linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0));
+    }
+    .eyebrow {
+      font: 700 12px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.04; }
+    .subtitle { margin: 0; max-width: 760px; color: var(--muted); font-size: 1.05rem; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .meta-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      padding: 14px;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .value { font-size: 1rem; font-weight: 700; }
+    .body { padding: 0 44px 44px; }
+    .section { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+    .section:first-child { margin-top: 0; border-top: 0; padding-top: 32px; }
+    h2 { margin: 0 0 14px; font-size: 1.45rem; }
+    p { margin: 0 0 14px; }
+    .callout {
+      border-left: 5px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 18px 18px 18px 20px;
+      margin: 18px 0 8px;
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.good { border-left-color: var(--good); background: var(--good-soft); }
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+    }
+    .grid-3, .grid-2 {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 18px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font: 700 1rem/1.3 Arial, Helvetica, sans-serif;
+    }
+    .score { font-size: 1.8rem; font-weight: 700; margin-bottom: 6px; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 18px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 0.94rem/1.45 Arial, Helvetica, sans-serif;
+    }
+    th, td { border: 1px solid var(--line); padding: 12px 10px; vertical-align: top; text-align: left; }
+    th {
+      background: #f3efe6;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    ul { margin: 0 0 14px 20px; padding: 0; }
+    li { margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      margin: 0 8px 8px 0;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      background: #faf7f1;
+      font: 0.78rem/1 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footnote { color: var(--muted); font-size: 0.9rem; }
+    .sources { font: 0.95rem/1.45 Arial, Helvetica, sans-serif; }
+    .sources li { margin-bottom: 10px; }
+    sup { font-size: 0.72em; }
+    @media (max-width: 840px) {
+      .meta, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .header, .body { padding-left: 24px; padding-right: 24px; }
+      .table-wrap table { min-width: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="report">
+      <header class="header">
+        <div class="eyebrow">Public Equity Investing Report</div>
+        <h1>Meta Platforms (NASDAQ: META)</h1>
+        <p class="subtitle">
+          Rebuilt through the Public Equity Investing workflow on June 7, 2026. Default framing:
+          PM-facing, full working analysis, and balanced focus across operating strength, capex risk, and valuation posture.
+        </p>
+        <div class="meta">
+          <div class="meta-card">
+            <div class="label">Decision Ask</div>
+            <div class="value">Constructive, but higher-volatility than MSFT</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Latest Trade</div>
+            <div class="value">$592.85 as of June 5, 2026</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Primary Hinge</div>
+            <div class="value">Ad monetization strength versus AI capex burden</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Source Posture</div>
+            <div class="value">Official filings, earnings release, and live market data</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="body">
+        <section class="section">
+          <h2>Recommendation / Decision Ask</h2>
+          <div class="callout good">
+            <strong>Bottom line</strong>
+            Meta remains one of the strongest fundamental stories in large-cap tech, but it is a more demanding underwriting exercise than Microsoft because the market has to believe both the ad engine and the AI spending wave can work at the same time.
+          </div>
+          <p>
+            The bull case is straightforward: Meta’s core ad machine is still exceptional. First-quarter 2026 revenue reached $56.31 billion, up 33%, with ad impressions up 19%, average price per ad up 12%, and Family daily active people at 3.56 billion.<sup><a href="#src-1">1</a></sup>
+          </p>
+          <p>
+            The caution is equally clear: Meta’s spending burden remains large. Capital expenditures were $19.84 billion in the quarter, and management now expects full-year 2026 capex of $125-145 billion.<sup><a href="#src-1">1</a></sup> The stock can work well from here, but it will stay more sensitive to perception shifts than a steadier compounder.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Executive Summary</h2>
+          <div class="grid-3">
+            <div class="panel">
+              <h3>What the business just did</h3>
+              <div class="score">$56.3B</div>
+              <p>
+                Q1 2026 revenue, up 33% year over year, with Family of Apps revenue of $55.9B and FoA operating income of $26.9B.<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>What is driving growth</h3>
+              <div class="score">+19%</div>
+              <p>
+                Ad impressions increased 19% and average price per ad rose 12%, showing that engagement and monetization both remain healthy.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>What the stock is debating</h3>
+              <div class="score">$125B-$145B</div>
+              <p>
+                Full-year capex guidance is the main friction point. The market is asking whether AI investments can earn a sufficiently attractive return.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+          </div>
+          <p>
+            Meta’s investment case is compelling because it is already monetizing AI in a large-scale consumer advertising system rather than only promising future benefits. That makes the story better grounded than many “future AI optionality” narratives.
+          </p>
+          <p>
+            But the stock remains more volatile because the company is intentionally spending at a scale that can spook investors even when the underlying business is working. As of June 5, 2026, the stock sat about 14.3% below its recent high and 13.2% below the comparable weekly close a year earlier.<sup><a href="#src-3">3</a></sup>
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Thesis and Evidence</h2>
+          <div class="grid-3">
+            <div class="panel">
+              <h3>1. The ad engine is still elite</h3>
+              <p>
+                Revenue rose 33% and advertising revenue reached $55.0B, supported by both impression growth and pricing strength.<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>2. User scale still supports durability</h3>
+              <p>
+                Family daily active people averaged 3.56 billion in March 2026, up 4% year over year.<sup><a href="#src-1">1</a></sup> That scale underpins Meta’s monetization advantage.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>3. Family of Apps continues to fund the bet</h3>
+              <p>
+                Family of Apps generated $26.9B of operating income in the quarter, while Reality Labs still lost $4.0B.<sup><a href="#src-2">2</a></sup> The profitable core is financing the optionality.
+              </p>
+            </div>
+          </div>
+          <p>
+            The most important positive here is that Meta is not merely spending on AI in hope. It is already seeing AI show up in advertising performance and engagement. That makes the spending easier to defend than if the company were burning capital without operational payback.
+          </p>
+          <p>
+            At the same time, there is no hiding from the investment burden. Cash, cash equivalents, and marketable securities were still a very large $81.18 billion at March 31, 2026, and operating cash flow remained strong at $32.23 billion.<sup><a href="#src-1">1</a></sup> But those strengths do not eliminate the need to prove that a $125-145 billion annual capex plan can create durable shareholder returns.
+          </p>
+          <div class="callout">
+            <strong>What is priced in</strong>
+            The stock assumes that Meta can keep the ad engine growing, maintain strong engagement, and eventually justify its AI infrastructure surge with better monetization, developer leverage, messaging upside, and new devices or interfaces.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>What Must Be True</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th>Why it matters</th>
+                  <th>What to monitor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Advertising growth remains resilient</td>
+                  <td>The core funding engine for Meta’s AI ambitions is still advertising.</td>
+                  <td>Ad impressions, price per ad, and FoA revenue growth.<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></td>
+                </tr>
+                <tr>
+                  <td>AI spend produces measurable product and monetization gains</td>
+                  <td>High capex is only investable if it drives real return on capital.</td>
+                  <td>Engagement lifts, ad efficiency commentary, and monetization signals across apps and messaging.</td>
+                </tr>
+                <tr>
+                  <td>Reality Labs remains a contained drag, not a widening hole</td>
+                  <td>The market will tolerate losses, but not an uncontrolled expansion of them.</td>
+                  <td>Reality Labs operating losses and evidence of hardware or glasses traction.<sup><a href="#src-2">2</a></sup></td>
+                </tr>
+                <tr>
+                  <td>Regulatory and legal pressure stays manageable</td>
+                  <td>Meta’s scale and business model keep it exposed to meaningful legal and policy risk.</td>
+                  <td>EU and U.S. developments, youth-related scrutiny, and litigation commentary.<sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Valuation / Scenario Work</h2>
+          <p>
+            This report uses a practical scenario framework rather than a full model. As of June 5, 2026, Meta’s equity value was roughly $1.5 trillion using reported Class A and Class B shares outstanding from the March 31, 2026 10-Q and the latest market price, or about 6.7x annualized Q1 revenue.<sup><a href="#src-2">2</a></sup><sup><a href="#src-3">3</a></sup>
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Core assumptions</th>
+                  <th>Illustrative range</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bear</td>
+                  <td>Ads normalize, capex anxiety persists, and investors give little credit to long-dated AI optionality.</td>
+                  <td>$540-$560</td>
+                  <td>The stock stays under pressure despite still-good business quality.</td>
+                </tr>
+                <tr>
+                  <td>Base</td>
+                  <td>Ad demand remains healthy, AI monetization supports engagement and efficiency, and spending remains large but accepted.</td>
+                  <td>$610-$630</td>
+                  <td>Moderate upside if the business keeps compounding and capex fear stabilizes.</td>
+                </tr>
+                <tr>
+                  <td>Bull</td>
+                  <td>Investors gain confidence that AI spend is producing durable economic return and Meta earns a stronger premium on future optionality.</td>
+                  <td>$675-$700</td>
+                  <td>Recovery toward prior highs if the market embraces the spending thesis again.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn">
+            <strong>Valuation conclusion</strong>
+            Meta is cheaper-looking than some AI platform peers on revenue framing, but that lower multiple partly reflects the market’s discomfort with the spending profile and regulatory overhang. The stock can work well, but it requires more tolerance for variance.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Risks, Disconfirmers, and Mitigants</h2>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Principal risks</h3>
+              <ul>
+                <li>Capex expands faster than investors can underwrite.</li>
+                <li>Ad demand slows alongside macro or platform changes.</li>
+                <li>Regulatory, legal, or privacy pressure intensifies.</li>
+                <li>Reality Labs remains a persistent value destroyer.</li>
+                <li>Reported EPS gets distorted by tax or investment items, obscuring underlying earnings power.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Mitigants</h3>
+              <ul>
+                <li>The Family of Apps business still throws off very large operating cash flow.</li>
+                <li>User scale remains enormous and engagement is still expanding.</li>
+                <li>Meta already has visible AI monetization through the ad system.</li>
+                <li>Balance-sheet liquidity remains substantial at over $81B in cash, cash equivalents, and marketable securities.<sup><a href="#src-1">1</a></sup></li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            The key disconfirming signal would be a setup where ad growth starts slowing materially while capex keeps rising. That would turn the story from “expensive but justified investment” into “high-spend without sufficient near-term payoff.”
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Catalysts and Monitoring</h2>
+          <div class="tag">Ad impressions</div>
+          <div class="tag">Price per ad</div>
+          <div class="tag">FoA operating income</div>
+          <div class="tag">Capex cadence</div>
+          <div class="tag">Reality Labs losses</div>
+          <div class="tag">AI product monetization</div>
+          <p>
+            The next few quarters matter because Meta has to show that its AI investments are not merely defensive. Investors will want proof that these dollars are translating into better ad performance, stronger messaging or business monetization, and eventually durable higher earnings power.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Implementation Considerations</h2>
+          <p>
+            This is not personal investment advice, but at the portfolio level Meta reads more like a higher-beta quality growth position than a calm compounder. It can outperform meaningfully if the market re-embraces the capex story, but it can also whipsaw when spending headlines dominate.
+          </p>
+          <p>
+            That usually argues for disciplined sizing and a willingness to separate conviction in the core business from conviction in the timing of the stock.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Open Items / Data Requests</h2>
+          <ul>
+            <li>Better framework for expected return on the 2026 AI infrastructure spend.</li>
+            <li>More explicit read-through on messaging monetization and AI-assisted ad load efficiency.</li>
+            <li>Improved view on whether Reality Labs can produce a narrower loss profile over time.</li>
+            <li>Forward estimate bridge for 2026 and 2027 revenue, margins, and free cash flow.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Source Ledger</h2>
+          <p class="footnote">
+            This report uses official Meta disclosures and live market data. No paid consensus or proprietary channel checks were used.
+          </p>
+          <ol class="sources">
+            <li id="src-1">
+              Meta first-quarter 2026 earnings release, April 29, 2026:
+              <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026028364/meta-03312026xexhibit991.htm">sec.gov</a>
+            </li>
+            <li id="src-2">
+              Meta Form 10-Q for quarter ended March 31, 2026:
+              <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm">sec.gov</a>
+            </li>
+            <li id="src-3">
+              Alpaca live market data snapshot and historical bars for `META`, accessed June 7, 2026.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

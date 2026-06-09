@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US Market Analysis - June 9, 2026</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --paper: #ffffff;
+      --ink: #122b49;
+      --muted: #5f6f82;
+      --line: #d7e2f0;
+      --accent: #2f72b8;
+      --soft: #eaf2fb;
+      --good: #e8f4ea;
+      --warn: #fff2dc;
+      --bad: #fdecec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #edf3fb 0%, #f7f9fc 100%);
+      color: var(--ink);
+      font: 16px/1.55 "Segoe UI", Calibri, Arial, sans-serif;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+    .hero, .section, .callout {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 14px 40px rgba(18, 43, 73, 0.06);
+    }
+    .hero {
+      padding: 28px 30px;
+      margin-bottom: 22px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: 42px; letter-spacing: -0.03em; }
+    h2 { font-size: 24px; color: var(--accent); }
+    h3 { font-size: 18px; color: var(--accent); }
+    p { margin: 0 0 12px; }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .tile {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .tile .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tile .value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .section {
+      padding: 24px 26px;
+      margin-top: 18px;
+    }
+    .callout {
+      padding: 18px 20px;
+      background: linear-gradient(180deg, #f9fbfe 0%, #f2f6fb 100%);
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #eef4fb;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .pos { background: var(--good); }
+    .mid { background: var(--warn); }
+    .neg { background: var(--bad); }
+    ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    li { margin: 0 0 8px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+    .sources a { color: var(--accent); word-break: break-word; }
+    @media (max-width: 900px) {
+      .grid, .two-col { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 36px; }
+      h1 { font-size: 32px; }
+      .grid, .two-col { grid-template-columns: 1fr; }
+      .hero, .section { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Today's Market</h1>
+      <p>Detailed U.S. market analysis for <strong>Tuesday, June 9, 2026</strong>.</p>
+      <p class="meta">Data cut: Alpaca IEX snapshots around <strong>9:35 a.m. Eastern / 8:35 a.m. Central</strong>. Market context uses same-day reporting and official source material.</p>
+      <div class="grid">
+        <div class="tile">
+          <div class="label">S&amp;P 500 Proxy</div>
+          <div class="value">SPY 741.18</div>
+          <div>+0.26% vs. June 8 close</div>
+        </div>
+        <div class="tile">
+          <div class="label">Nasdaq Proxy</div>
+          <div class="value">QQQ 715.76</div>
+          <div>-0.04% vs. June 8 close</div>
+        </div>
+        <div class="tile">
+          <div class="label">Small Caps</div>
+          <div class="value">IWM 287.90</div>
+          <div>+1.33% vs. June 8 close</div>
+        </div>
+        <div class="tile">
+          <div class="label">Long Bonds</div>
+          <div class="value">TLT 85.00</div>
+          <div>+0.44% vs. June 8 close</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Bottom Line</h2>
+      <p>The market tone today looks like a <strong>rotation-and-digestion session</strong>, not a clean risk-on breakout or a true macro scare. The broad market is modestly firmer, but the internal picture matters more than the index level: <strong>small caps and financials are doing better</strong>, <strong>energy is giving back Monday’s geopolitical squeeze</strong>, and <strong>mega-cap tech is mixed to soft</strong> after last week’s AI shock and Monday’s rebound.</p>
+      <div class="callout">
+        <p><strong>My read:</strong> the market is trying to stabilize after Friday’s sharp de-risking, but conviction is limited because investors are still balancing three cross-currents: rebound buying in AI and cyclicals, easing Middle East stress, and tomorrow’s CPI risk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tape Snapshot</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Price</th>
+            <th>Day Change</th>
+            <th>Read</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pos"><td>SPY</td><td>741.18</td><td>+0.26%</td><td>Broad market modestly positive</td></tr>
+          <tr class="mid"><td>QQQ</td><td>715.76</td><td>-0.04%</td><td>Growth leadership pausing after rebound</td></tr>
+          <tr class="pos"><td>IWM</td><td>287.90</td><td>+1.33%</td><td>Rotation into domestic cyclicals / beta</td></tr>
+          <tr class="pos"><td>DIA</td><td>511.60</td><td>+0.53%</td><td>Old-economy / industrial tone steadier</td></tr>
+          <tr class="pos"><td>XLF</td><td>52.58</td><td>+1.14%</td><td>Financials helping the tape broaden</td></tr>
+          <tr class="neg"><td>XLK</td><td>183.15</td><td>-0.59%</td><td>Tech still absorbing post-AI shakeout</td></tr>
+          <tr class="neg"><td>XLE</td><td>57.23</td><td>-1.85%</td><td>Energy fading as oil risk premium eases</td></tr>
+          <tr class="mid"><td>SMH</td><td>598.14</td><td>+0.11%</td><td>Semis off lows, but not strongly trending</td></tr>
+          <tr class="pos"><td>TLT</td><td>85.00</td><td>+0.44%</td><td>Bonds firmer, rate fear not accelerating</td></tr>
+          <tr class="pos"><td>HYG</td><td>79.73</td><td>+0.26%</td><td>Credit still stable, no stress signal</td></tr>
+          <tr class="neg"><td>GLD</td><td>396.03</td><td>-0.29%</td><td>Safe-haven bid fading slightly</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>What Is Driving Today</h2>
+      <div class="two-col">
+        <div>
+          <h3>1. AI and chip stocks are stabilizing, not fully re-accelerating</h3>
+          <p>Reuters-linked reporting and AP coverage both point to the same broad story: after Friday’s sharp AI-led selloff and Monday’s rebound, the market is testing whether last week was a temporary shakeout or the start of a longer valuation reset. That matters because semis still sit at the center of the market’s earnings and multiple expansion story.</p>
+
+          <h3>2. Oil is easing as immediate Middle East fear cools</h3>
+          <p>Today’s tone in energy is consistent with Reuters reporting that oil prices pulled back as the market gained confidence that the latest Iran-Israel escalation may not keep intensifying immediately. That is a relief for inflation expectations at the margin, which helps explain why financials and small caps are acting better while energy lags.</p>
+
+          <h3>3. The market is looking ahead to CPI</h3>
+          <p>Tomorrow’s inflation print is the next obvious macro catalyst. Reuters-based coverage in bond markets points to higher rate sensitivity and renewed Fed-hike concern after jobs data, which means today’s price action is probably not a high-conviction directional bet. It looks more like position adjustment before the next big macro number.</p>
+        </div>
+        <div>
+          <div class="callout">
+            <p><strong>Session character:</strong></p>
+            <ul>
+              <li>Broad indexes green, but not decisively</li>
+              <li>Small caps beating large-cap growth</li>
+              <li>Financials stronger than tech</li>
+              <li>Energy weaker as crude risk premium recedes</li>
+              <li>Bonds calm enough to avoid panic, but not bullish enough to clear macro risk</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Leadership And Laggards</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Day Change</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="neg"><td>AAPL</td><td>292.26</td><td>-3.09%</td><td>Apple is the most obvious mega-cap laggard this morning. Reuters reporting on the EU and Apple’s Siri AI rollout dispute is likely reinforcing the post-WWDC disappointment trade.</td></tr>
+          <tr class="neg"><td>NVDA</td><td>206.70</td><td>-0.94%</td><td>NVIDIA is softer again, which says AI leadership is not fully healed even if the broader semiconductor complex is trying to stabilize.</td></tr>
+          <tr class="neg"><td>MSFT</td><td>409.49</td><td>-0.55%</td><td>Microsoft is mildly weak, fitting the broader theme of mega-cap consolidation rather than breakdown.</td></tr>
+          <tr class="pos"><td>META</td><td>596.28</td><td>+1.88%</td><td>META is one of the cleaner big-tech winners this morning, suggesting the market still wants selective AI/growth exposure where operating momentum is clearer.</td></tr>
+          <tr class="neg"><td>TSLA</td><td>407.33</td><td>-0.40%</td><td>Tesla is basically digesting yesterday’s move rather than sending a strong fresh signal.</td></tr>
+        </tbody>
+      </table>
+      <p>That mix is important. If today were a true risk-on AI chase, you would expect <strong>QQQ, XLK, SMH, and NVIDIA to all be clearly stronger</strong>. Instead, the market is broadening into <strong>IWM + XLF</strong> while the largest tech names trade unevenly.</p>
+    </section>
+
+    <section class="section">
+      <h2>What The Market Is Saying</h2>
+      <ul>
+        <li><strong>No immediate macro panic:</strong> TLT is up and HYG is stable, so this does not look like a “higher yields break the tape” day.</li>
+        <li><strong>No clean AI all-clear either:</strong> semis are off the lows, but the leadership is far less decisive than it was during the strongest parts of the rally.</li>
+        <li><strong>Rotation is healthier than collapse:</strong> stronger IWM and XLF action suggests the market is trying to broaden rather than simply hide.</li>
+        <li><strong>Apple is a local drag on the tape:</strong> AAPL’s sharp underperformance matters because it is large enough to weigh on index optics even when the broader market is holding up.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Near-Term Market Framework</h2>
+      <h3>Bull Case</h3>
+      <p>Today’s action becomes constructive if the market can keep broadening without needing mega-cap tech to do all the work. In that setup, Friday’s selloff increasingly looks like a valuation reset inside AI rather than the start of a deeper market unwind.</p>
+
+      <h3>Base Case</h3>
+      <p>The most likely read is a <strong>waiting session</strong>: investors buy selected weakness, sell some geopolitical premium in oil, and avoid taking oversized macro risk before CPI. That keeps the market range-bound with rotation underneath.</p>
+
+      <h3>Bear Case</h3>
+      <p>The bearish interpretation is that today’s steadier index action is hiding <strong>fragile leadership</strong>. If CPI comes in hot tomorrow, the combination of expensive AI valuations, lingering geopolitical inflation risk, and revived rate fears could pressure tech again quickly.</p>
+    </section>
+
+    <section class="section">
+      <h2>What I Would Watch Next</h2>
+      <ul>
+        <li><strong>QQQ vs. IWM:</strong> if QQQ cannot regain leadership while IWM and XLF fade, today’s breadth improvement may prove temporary.</li>
+        <li><strong>SMH and NVIDIA:</strong> if semis lose today’s stabilization bid, the market will probably struggle to hold a constructive tone.</li>
+        <li><strong>Oil and XLE:</strong> if crude resumes climbing, inflation anxiety comes back quickly.</li>
+        <li><strong>Apple follow-through:</strong> if AAPL weakness deepens through the day, it could distort headline index performance and dent broad tech sentiment.</li>
+        <li><strong>Tomorrow’s CPI:</strong> this is the real event risk. Today’s market is interesting, but tomorrow’s inflation print is more important than this morning’s direction.</li>
+      </ul>
+      <div class="callout">
+        <p><strong>My market call:</strong> today looks like a <strong>constructive but cautious stabilization day</strong>. I would respect the better breadth, but I would not overstate it while AI leadership is still mixed and CPI is one session away.</p>
+      </div>
+    </section>
+
+    <section class="section sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>Alpaca IEX market data snapshots and daily bars for SPY, QQQ, IWM, DIA, XLF, XLK, XLE, SMH, TLT, HYG, GLD, AAPL, MSFT, NVDA, META, and TSLA as of June 9, 2026.</li>
+        <li>AP: <a href="https://apnews.com/article/0446d424c0bf722dd5b09d70b8a1da3d">Wall Street ticks higher as AI stocks recover more losses and oil prices ease</a></li>
+        <li>Reuters syndication: <a href="https://www.marketscreener.com/news/wall-st-futures-tick-up-as-chips-extend-gains-ce7f5dd3d18ef720">Wall St futures tick up as chips extend gains</a></li>
+        <li>Reuters syndication: <a href="https://www.investing.com/news/stock-market-news/apple-failed-to-make-its-ai-tool-to-comply-to-eu-regulations-eu-commission-says-4732435">Apple failed to make its AI tool to comply to EU regulations, EU Commission says</a></li>
+        <li>Reuters syndication: <a href="https://www.brecorder.com/news/40424636/oil-falls-as-investors-await-clarity-after-iran-israel-halt-attacks">Oil falls as investors await clarity after Iran-Israel halt attacks</a></li>
+        <li>Reuters syndication: <a href="https://au.marketscreener.com/news/yields-mixed-after-jobs-data-lifts-fed-hike-odds-ce7f5dd3d88df427">Yields mixed after jobs data lifts Fed hike odds</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

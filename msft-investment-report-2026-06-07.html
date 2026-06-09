@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSFT Investment Report - June 7, 2026</title>
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --paper: #fffdf8;
+      --ink: #17202a;
+      --muted: #5d6874;
+      --line: #d8d0c2;
+      --accent: #0c5b63;
+      --accent-soft: #dceff1;
+      --warn: #7b3c2f;
+      --warn-soft: #f8e7e2;
+      --good: #1f5e42;
+      --good-soft: #e3f1e8;
+      --shadow: 0 22px 60px rgba(21, 31, 41, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.56;
+      background:
+        radial-gradient(circle at top left, rgba(12, 91, 99, 0.12), transparent 30%),
+        linear-gradient(180deg, #f2eee6 0%, #faf7f1 100%);
+    }
+    a { color: var(--accent); }
+    .page { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+    .report { background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .header {
+      padding: 44px 44px 28px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(12, 91, 99, 0.08), rgba(255,255,255,0)),
+        linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0));
+    }
+    .eyebrow {
+      font: 700 12px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.04; }
+    .subtitle { margin: 0; max-width: 760px; color: var(--muted); font-size: 1.05rem; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .meta-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      padding: 14px;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .value { font-size: 1rem; font-weight: 700; }
+    .body { padding: 0 44px 44px; }
+    .section { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+    .section:first-child { margin-top: 0; border-top: 0; padding-top: 32px; }
+    h2 { margin: 0 0 14px; font-size: 1.45rem; }
+    p { margin: 0 0 14px; }
+    .callout {
+      border-left: 5px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 18px 18px 18px 20px;
+      margin: 18px 0 8px;
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.good { border-left-color: var(--good); background: var(--good-soft); }
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+    }
+    .grid-3, .grid-2 {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 18px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font: 700 1rem/1.3 Arial, Helvetica, sans-serif;
+    }
+    .score { font-size: 1.8rem; font-weight: 700; margin-bottom: 6px; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 18px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 0.94rem/1.45 Arial, Helvetica, sans-serif;
+    }
+    th, td { border: 1px solid var(--line); padding: 12px 10px; vertical-align: top; text-align: left; }
+    th {
+      background: #f3efe6;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    ul { margin: 0 0 14px 20px; padding: 0; }
+    li { margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      margin: 0 8px 8px 0;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      background: #faf7f1;
+      font: 0.78rem/1 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footnote { color: var(--muted); font-size: 0.9rem; }
+    .sources { font: 0.95rem/1.45 Arial, Helvetica, sans-serif; }
+    .sources li { margin-bottom: 10px; }
+    sup { font-size: 0.72em; }
+    @media (max-width: 840px) {
+      .meta, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .header, .body { padding-left: 24px; padding-right: 24px; }
+      .table-wrap table { min-width: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="report">
+      <header class="header">
+        <div class="eyebrow">Public Equity Investing Report</div>
+        <h1>Microsoft (NASDAQ: MSFT)</h1>
+        <p class="subtitle">
+          Rebuilt through the Public Equity Investing workflow on June 7, 2026. Default framing:
+          PM-facing, full working analysis, and balanced focus across thesis, valuation posture, and monitoring.
+        </p>
+        <div class="meta">
+          <div class="meta-card">
+            <div class="label">Decision Ask</div>
+            <div class="value">Constructive core long, but not a deep-value entry</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Latest Trade</div>
+            <div class="value">$414.69 as of June 5, 2026</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Primary Hinge</div>
+            <div class="value">Azure durability versus AI spend intensity</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Source Posture</div>
+            <div class="value">Official filings, earnings release, and live market data</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="body">
+        <section class="section">
+          <h2>Recommendation / Decision Ask</h2>
+          <div class="callout good">
+            <strong>Bottom line</strong>
+            Microsoft still looks like the steadier long-duration AI ownership vehicle among the mega-cap platform names. The company is proving that cloud demand remains strong, but the stock no longer offers cheap exposure. The right stance is constructive accumulation rather than aggressive chasing.
+          </div>
+          <p>
+            The case for owning `MSFT` is that the business continues to compound through multiple engines at once: Azure, Microsoft 365, Dynamics, LinkedIn, search, and a broad enterprise AI distribution channel. In the latest quarter, Microsoft delivered
+            revenue of $82.9 billion, operating income of $38.4 billion, Azure growth of 40%, and Microsoft Cloud revenue of $54.5 billion.<sup><a href="#src-1">1</a></sup>
+          </p>
+          <p>
+            The case for restraint is valuation and expectation risk. The stock is being judged less on whether demand exists and more on whether Microsoft can convert a massive AI investment cycle into sustained operating leverage. Recent price action suggests the market wants more proof before paying up again.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Executive Summary</h2>
+          <div class="grid-3">
+            <div class="panel">
+              <h3>What the business just did</h3>
+              <div class="score">$82.9B</div>
+              <p>
+                Fiscal Q3 2026 revenue, up 18% year over year, with Intelligent Cloud revenue of $34.7B and Azure growth of 40%.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>What is priced in</h3>
+              <div class="score">$627B</div>
+              <p>
+                Commercial remaining performance obligation, up 99%, shows real demand depth, but it also raises the bar for continued execution.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>What the stock is saying</h3>
+              <div class="score">-10.6%</div>
+              <p>
+                The shares closed roughly 10.6% below the recent high and 12.3% below the comparable weekly close a year earlier, signaling debate around AI monetization versus spend.<sup><a href="#src-3">3</a></sup>
+              </p>
+            </div>
+          </div>
+          <p>
+            Microsoft is the more diversified and arguably more durable AI platform than most peers because it owns both the infrastructure layer and the workflow layer. Azure matters, but so does the ability to attach AI into Office, GitHub, Dynamics, security, and enterprise software budgets that customers already treat as mission-critical.
+          </p>
+          <p>
+            That diversification is why `MSFT` deserves a higher-quality label than a pure cloud or pure consumer platform. It is also why the near-term question is not demand existence, but whether the AI capex cycle creates enough incremental monetization soon enough to keep the market satisfied.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Thesis and Evidence</h2>
+          <div class="grid-3">
+            <div class="panel">
+              <h3>1. Azure demand remains strong</h3>
+              <p>
+                Azure and other cloud services revenue increased 40%, while Intelligent Cloud revenue rose 30% to $34.7B.<sup><a href="#src-1">1</a></sup> That is the most important proof point in the current setup.
+              </p>
+            </div>
+            <div class="panel">
+              <h3>2. The AI attach opportunity is broader than infrastructure</h3>
+              <p>
+                Productivity and Business Processes revenue reached $35.0B, up 17%, showing Microsoft is not relying on one engine to carry the story.<sup><a href="#src-1">1</a></sup>
+              </p>
+            </div>
+            <div class="panel">
+              <h3>3. Backlog and cloud mix still support durability</h3>
+              <p>
+                Microsoft Cloud revenue was $54.5B and commercial remaining performance obligation reached $627B.<sup><a href="#src-1">1</a></sup> That backlog matters for confidence in forward demand.
+              </p>
+            </div>
+          </div>
+          <p>
+            The most persuasive part of the bull case is that Microsoft is showing both growth and balance. More Personal Computing was weak at $13.2 billion, down 1%, but it did not derail the quarter because the business mix is increasingly tilted toward higher-quality enterprise and cloud revenue.<sup><a href="#src-1">1</a></sup>
+          </p>
+          <p>
+            That matters for the long-term debate. Microsoft does not need every AI workload to monetize immediately inside Azure alone. It can capture value through enterprise seat expansion, software bundling, developer tools, and workflow stickiness. This lowers the fragility of the thesis relative to names that depend on fewer monetization paths.
+          </p>
+          <div class="callout">
+            <strong>What is priced in</strong>
+            The stock already reflects an expectation that Azure remains a durable growth asset, Copilot and AI workloads monetize across the installed base, and Microsoft can spend aggressively on AI infrastructure without sacrificing its compounder profile.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>What Must Be True</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th>Why it matters</th>
+                  <th>What to monitor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Azure growth stays comfortably above 30%</td>
+                  <td>The market is still anchoring the Microsoft AI case to cloud demand durability.</td>
+                  <td>Quarterly Azure growth, cloud mix, and signs of AI workload scaling.<sup><a href="#src-1">1</a></sup></td>
+                </tr>
+                <tr>
+                  <td>Backlog converts into realized revenue on time</td>
+                  <td>A very large performance obligation is encouraging, but conversion matters more than headline backlog.</td>
+                  <td>Commercial remaining performance obligation and Microsoft Cloud revenue cadence.<sup><a href="#src-1">1</a></sup></td>
+                </tr>
+                <tr>
+                  <td>Enterprise AI monetization broadens beyond experimentation</td>
+                  <td>The market wants evidence that AI spend is not just defensive infrastructure spending.</td>
+                  <td>Management commentary on Microsoft 365, GitHub, security, and workflow monetization.<sup><a href="#src-1">1</a></sup></td>
+                </tr>
+                <tr>
+                  <td>Capex intensity does not permanently compress returns</td>
+                  <td>Even great businesses can de-rate if investors conclude the reinvestment burden is structurally too high.</td>
+                  <td>Operating margin trajectory, capex commentary, and any slowdown in cloud margin progress.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Valuation / Scenario Work</h2>
+          <p>
+            This is a memo-driven scenario framework rather than a full model. The ranges below are explicit analyst assumptions anchored to the current share price, recent trading behavior, and the latest operating evidence. The goal is to frame what would need to happen for the stock to outperform or disappoint from here.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Core assumptions</th>
+                  <th>Illustrative range</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bear</td>
+                  <td>Azure decelerates more sharply, investors remain worried about AI capex, and enterprise monetization takes longer to show up.</td>
+                  <td>$380-$395</td>
+                  <td>Roughly a further de-rating into a more cautious cloud/AI posture.</td>
+                </tr>
+                <tr>
+                  <td>Base</td>
+                  <td>Azure stays healthy, backlog conversion remains strong, and Microsoft continues to look like the cleanest large-cap AI operator.</td>
+                  <td>$430-$445</td>
+                  <td>Moderate upside if execution remains solid and the market regains confidence.</td>
+                </tr>
+                <tr>
+                  <td>Bull</td>
+                  <td>Azure growth stays near current strength, AI monetization broadens visibly, and the stock regains premium compounder status.</td>
+                  <td>$470-$490</td>
+                  <td>Recovery toward prior highs and potentially beyond if the AI ROI debate improves.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn">
+            <strong>Valuation conclusion</strong>
+            `MSFT` looks expensive in the ordinary sense but not irrational if you believe Microsoft can keep compounding through both infrastructure and workflow monetization. That makes it a quality-biased long rather than an obvious bargain.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Risks, Disconfirmers, and Mitigants</h2>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Principal risks</h3>
+              <ul>
+                <li>Azure growth decelerates faster than the market expects.</li>
+                <li>AI infrastructure spend expands faster than near-term revenue capture.</li>
+                <li>Copilot and workflow AI monetization stay narrower than bulls assume.</li>
+                <li>Enterprise customers optimize cloud budgets after a heavy AI ramp.</li>
+                <li>Antitrust or regulatory pressure complicates operating flexibility.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Mitigants</h3>
+              <ul>
+                <li>Revenue base is diversified across cloud, software, security, and productivity.</li>
+                <li>Backlog and enterprise relationships support better visibility than most peers.</li>
+                <li>Microsoft Cloud mix provides resilience if one sub-business softens.</li>
+                <li>Capital return remains meaningful, with $10.2B returned in the latest quarter.<sup><a href="#src-1">1</a></sup></li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            The key disconfirming signal would be a quarter where Azure cools, backlog conversion looks weaker, and management still cannot show convincing AI operating leverage. In that scenario, Microsoft could remain a very good business while becoming a less attractive stock.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Catalysts and Monitoring</h2>
+          <div class="tag">Azure growth</div>
+          <div class="tag">Microsoft Cloud revenue</div>
+          <div class="tag">Commercial RPO conversion</div>
+          <div class="tag">Copilot monetization proof</div>
+          <div class="tag">Operating margin discipline</div>
+          <div class="tag">AI capex narrative</div>
+          <p>
+            The most important catalysts are not flashy launches. They are quarter-by-quarter proof that Azure demand stays strong, cloud backlog converts cleanly, and AI monetization shows up in the broader productivity stack rather than living only inside infrastructure enthusiasm.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Implementation Considerations</h2>
+          <p>
+            This is not account-specific advice, but in portfolio terms `MSFT` still reads as a core-quality AI ownership name rather than a tactical trade. If forced to choose between business durability and headline upside torque, Microsoft still wins more on durability.
+          </p>
+          <p>
+            That usually supports measured sizing, willingness to add on weakness, and patience for evidence rather than urgency to buy every bounce.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Open Items / Data Requests</h2>
+          <ul>
+            <li>Clearer read-through on how much of Azure growth is AI versus broader cloud normalization.</li>
+            <li>Better estimate bridge for Microsoft 365 Copilot and other workflow AI monetization.</li>
+            <li>More explicit investor framing on capex intensity and expected return curve.</li>
+            <li>Forward valuation work using updated fiscal 2027 and 2028 earnings expectations.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Source Ledger</h2>
+          <p class="footnote">
+            This report uses official Microsoft disclosures and live market data. No proprietary channel work or paid estimate feeds were used.
+          </p>
+          <ol class="sources">
+            <li id="src-1">
+              Microsoft earnings release for fiscal Q3 2026, April 29, 2026:
+              <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm">sec.gov</a>
+            </li>
+            <li id="src-2">
+              Microsoft Form 10-Q for quarter ended March 31, 2026:
+              <a href="https://www.sec.gov/Archives/edgar/data/0000789019/000119312526191507/msft-20260331.htm">sec.gov</a>
+            </li>
+            <li id="src-3">
+              Alpaca live market data snapshot and historical bars for `MSFT`, accessed June 7, 2026.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
